@@ -1,0 +1,78 @@
+name: Build and deploy Nexura site + web messenger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: nexura-site-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+
+      - name: Prepare public site
+        run: |
+          mkdir -p public
+          cp index.html privacy.html favicon.svg robots.txt sitemap.xml googlebe1114ed5c175945.html public/
+
+      - name: Checkout messenger source
+        uses: actions/checkout@v4
+        with:
+          repository: NikolasConnor/nexura-messenger
+          ref: release/public-apk-site
+          path: source
+
+      - name: Set up Rust and WebAssembly target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Set up wasm-pack
+        uses: jetli/wasm-pack-action@v0.4.0
+
+      - name: Build shared Olm WebAssembly module
+        working-directory: source
+        run: wasm-pack build crypto-wasm --target web --out-dir ../web/src/crypto/pkg
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: source/web/package.json
+
+      - name: Build Nexura Web
+        working-directory: source/web
+        env:
+          VITE_NEXURA_WEB_PUSH_VAPID_PUBLIC_KEY: ${{ vars.NEXURA_WEB_PUSH_VAPID_PUBLIC_KEY }}
+        run: |
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+          npm run build -- --base=/nexura-messenger-site/app/ --outDir=../../public/app
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
