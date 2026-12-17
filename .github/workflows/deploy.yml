@@ -44,7 +44,7 @@ jobs:
         run: |
           # serde 1.0.229 is yanked; use the compatible patched release.
           sed -i 's/=1.0.229/=1.0.230/g' crypto-core/Cargo.toml crypto-wasm/Cargo.toml
-          wasm-pack build crypto-wasm --target web --out-dir ../source/web/src/crypto/pkg
+          wasm-pack build crypto-wasm --target web --out-dir ../web/src/crypto/pkg
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
