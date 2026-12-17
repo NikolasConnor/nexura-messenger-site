@@ -47,9 +47,15 @@ jobs:
       - name: Set up wasm-pack
         uses: jetli/wasm-pack-action@v0.4.0
 
+      - name: Use current non-yanked Serde release for the WASM build
+        working-directory: source
+        run: |
+          # serde 1.0.229 was yanked upstream on 2026-12-09; 1.0.230 is compatible.
+          sed -i 's/=1.0.229/=1.0.230/g' crypto-core/Cargo.toml crypto-wasm/Cargo.toml
+
       - name: Build shared Olm WebAssembly module
         working-directory: source
-        run: wasm-pack build crypto-wasm --target web --out-dir ../source/web/src/crypto/pkg
+        run: wasm-pack build crypto-wasm --target web --out-dir ../web/src/crypto/pkg
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
