@@ -84,13 +84,18 @@
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const size = (n) => n >= 1048576 ? (n/1048576).toFixed(1)+" МБ" : Math.max(1,Math.round(n/1024))+" КБ";
     const date = (s) => s ? new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date(s)) : "Дата неизвестна";
-    async function fetchAll(path){
+    async function fetchAll(path, collectionKey){
       const output = [];
       for(let page=1; page<=10; page++){
         const response = await fetch(BASE+path+(path.includes("?")?"&":"?")+"per_page=100&page="+page,{headers:{"Accept":"application/vnd.github+json"}});
-        if(!response.ok) throw new Error("GitHub API: "+response.status);
-        const batch = await response.json();
-        if(!Array.isArray(batch)) throw new Error("GitHub API вернул неожиданный формат");
+        if(!response.ok){
+          let detail = "";
+          try{ const errorBody = await response.json(); detail = errorBody.message || ""; }catch(_){}
+          throw new Error("GitHub API "+response.status+(detail ? ": "+detail : ""));
+        }
+        const payload = await response.json();
+        const batch = Array.isArray(payload) ? payload : (collectionKey && Array.isArray(payload[collectionKey]) ? payload[collectionKey] : null);
+        if(!batch) throw new Error("Неожиданный формат ответа GitHub для "+path);
         output.push(...batch);
         if(batch.length < 100) break;
       }
@@ -114,7 +119,7 @@
       try{
         const [releases,artifacts] = await Promise.all([
           fetchAll("/releases"),
-          fetchAll("/actions/artifacts")
+          fetchAll("/actions/artifacts","artifacts")
         ]);
         const published = releases
           .filter(r => !r.draft && (r.assets||[]).some(a => /\.apk$/i.test(a.name)))
