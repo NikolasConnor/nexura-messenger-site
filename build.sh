@@ -19,7 +19,7 @@ rm -rf source dist
 git clone --depth 1 --branch release/public-apk-site https://github.com/NikolasConnor/nexura-messenger.git source
 
 mkdir -p dist
-cp index.html privacy.html favicon.svg robots.txt sitemap.xml googlebe1114ed5c175945.html dist/
+cp index.html privacy.html favicon.svg robots.txt sitemap.xml googlebe1114ed5c175945.html dist/\ncp -R testers dist/testers
 
 sed -i 's/=1.0.229/=1.0.230/g' source/crypto-core/Cargo.toml source/crypto-wasm/Cargo.toml
 wasm-pack build source/crypto-wasm --target web --out-dir ../web/src/crypto/pkg
