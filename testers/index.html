@@ -80,7 +80,7 @@
         const builds = releases.filter(r => r.prerelease || /test|beta|alpha|rc/i.test(r.tag_name))
           .map(r => ({...r, apks:(r.assets||[]).filter(a => a.name.toLowerCase().endsWith(".apk"))}))
           .filter(r => r.apks.length);
-        updated.textContent = "18 декабря 2026";
+        updated.textContent = new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
         count.textContent = builds.length ? builds.length+" версий" : "Пока нет опубликованных APK";
         if(!builds.length){
           list.innerHTML = '<div class="state">Тестовые APK пока не опубликованы. Как только появится предварительный релиз с APK-файлом, он автоматически отобразится здесь.</div>';
