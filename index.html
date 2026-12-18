@@ -8,7 +8,7 @@
   <meta name="keywords" content="Nexura Messenger, Nexura, мессенджер Nexura, Nexura скачать, Nexura Android, Nexura Web, мессенджер для Android, веб-мессенджер">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://nexura.nexura-messenger.workers.dev/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">\n  <link rel="apple-touch-icon" href="favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nexura Messenger">
   <meta property="og:locale" content="ru_RU">
@@ -57,7 +57,7 @@
   <style>
 :root{color-scheme:dark;--bg:#080D18;--panel:#111C2D;--panel2:#1A2940;--text:#F4F7FC;--muted:#AAB8CC;--blue:#4F8DFF;--blue-deep:#2865C7;--mint:#63D6A3;--line:#FFFFFF16;font-family:Inter,"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--text);line-height:1.65;letter-spacing:.005em}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(rgba(79,141,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(79,141,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,black,transparent 82%)}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
-.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px;letter-spacing:-.8px}.brand-mark{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#72A7FF,#2865C7);box-shadow:0 8px 28px #2865c744;font-size:20px}.navlinks{display:flex;align-items:center;gap:25px;color:var(--muted);font-size:13px}.navlinks a:hover,.footer-links a:hover{color:#fff}.menu-toggle{display:none;background:#111c2d;border:1px solid var(--line);color:white;border-radius:10px;padding:9px 12px}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px;letter-spacing:-.8px}.brand-mark{width:39px;height:39px;border-radius:12px;display:block;object-fit:cover}.navlinks{display:flex;align-items:center;gap:25px;color:var(--muted);font-size:13px}.navlinks a:hover,.footer-links a:hover{color:#fff}.menu-toggle{display:none;background:#111c2d;border:1px solid var(--line);color:white;border-radius:10px;padding:9px 12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:11px;background:var(--blue);color:#061225;font-weight:800;border:1px solid #8bb5ff55;box-shadow:0 8px 26px #2865c733;transition:transform .2s,background .2s,border-color .2s}.btn:hover{transform:translateY(-2px);background:#70a5ff}.btn.secondary{background:#14233a;color:#eaf2ff;box-shadow:none;border:1px solid #45638c}
 .hero{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:64px;padding:88px 0 94px;min-height:650px}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid #4f8dff55;border-radius:5px;color:#a9caff;background:#4f8dff12;font-size:10px;font-weight:800;letter-spacing:1.35px}
 h1{font-size:clamp(46px,6vw,76px);line-height:1.02;letter-spacing:-3.8px;margin:23px 0 22px;font-weight:800}h1 span{color:var(--blue)}.lead{max-width:570px;color:#B3C0D2;font-size:17px;line-height:1.75;margin:0 0 29px}.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hint{color:#8192aa;font-size:12px;margin-top:17px}
@@ -78,7 +78,7 @@ footer{padding:32px 0 40px;border-top:1px solid var(--line);color:#899bb3;font-s
 </head>
 <body>
   <header class="wrap nav">
-    <a class="brand" href="#" aria-label="Nexura — главная"><span class="brand-mark">✦</span>Nexura</a>
+    <a class="brand" href="#" aria-label="Nexura — главная"><img class="brand-mark" src="favicon.svg" alt="" width="39" height="39">Nexura</a>
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню">☰</button>
     <nav class="navlinks" id="navLinks" aria-label="Главная навигация">
       <a href="#features">Возможности</a><a href="#privacy">Приватность</a><a href="#lab">Nexura Lab</a><a href="#how">Как начать</a><a href="#roadmap">Планы</a><a href="#faq">Вопросы</a>
@@ -193,7 +193,7 @@ footer{padding:32px 0 40px;border-top:1px solid var(--line);color:#899bb3;font-s
       </div>
     </section>
   </main>
-  <footer><div class="wrap footer-row"><a class="brand" href="#"><span class="brand-mark">✦</span>Nexura</a><div class="footer-links"><a href="privacy.html">Конфиденциальность</a><a href="mailto:nexuragroupoficial@gmail.com">Контакт: nexuragroupoficial@gmail.com</a><a href="https://github.com/NikolasConnor/nexura-messenger" target="_blank" rel="noopener noreferrer">GitHub проекта ↗</a></div><span>© <span id="year"></span> Nexura</span></div></footer>
+  <footer><div class="wrap footer-row"><a class="brand" href="#"><img class="brand-mark" src="favicon.svg" alt="" width="39" height="39">Nexura</a><div class="footer-links"><a href="privacy.html">Конфиденциальность</a><a href="mailto:nexuragroupoficial@gmail.com">Контакт: nexuragroupoficial@gmail.com</a><a href="https://github.com/NikolasConnor/nexura-messenger" target="_blank" rel="noopener noreferrer">GitHub проекта ↗</a></div><span>© <span id="year"></span> Nexura</span></div></footer>
   <script>
     document.getElementById('year').textContent=new Date().getFullYear();
     const labChecks=[...document.querySelectorAll('.lab-check')],labScore=document.getElementById('lab-score'),labMessage=document.getElementById('lab-message');
