@@ -34,7 +34,7 @@ jobs:
       - name: Prepare website files
         run: |
           mkdir -p dist
-          cp index.html privacy.html favicon.svg robots.txt sitemap.xml googlebe1114ed5c175945.html dist/
+          cp index.html privacy.html favicon.svg robots.txt sitemap.xml googlebe1114ed5c175945.html dist/\n          mkdir -p dist/testers\n          cp -R testers/. dist/testers/
 
       - name: Set up Rust and WebAssembly target
         uses: dtolnay/rust-toolchain@stable

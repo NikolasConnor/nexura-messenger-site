@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171916">
+  <meta name="description" content="Тестовые сборки Nexura Messenger для участников программы тестирования.">\n  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Тестовые сборки — Nexura</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:dark;--bg:#171916;--panel:#1e211e;--panel2:#242824;--line:rgba(238,239,229,.12);--text:#eeefe9;--muted:#a3a99f;--soft:#777f75;--accent:#c6d6a5;--accent-ink:#20251b;--warn:#e7c68e}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Geist,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    a{color:inherit;text-decoration:none}.shell{max-width:1120px;margin:auto;padding:0 36px}
+    header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center;font-size:15px;font-weight:650;letter-spacing:-.03em}.mark{width:28px;height:28px;border:1px solid rgba(198,214,165,.55);border-radius:8px;display:grid;place-items:center;color:var(--accent);font-family:Georgia,serif;font-size:19px}
+    .top-note{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    main{padding:94px 0 110px}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:650}.dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
+    h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(54px,8vw,92px);letter-spacing:-.045em;line-height:.98;margin:25px 0 22px;max-width:760px}
+    .intro{color:var(--muted);font-size:16px;line-height:1.75;max-width:570px}
+    .hero-meta{display:flex;gap:30px;margin-top:35px;padding-top:20px;border-top:1px solid var(--line);max-width:670px}.meta-label{display:block;color:var(--soft);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}.meta-value{font-size:13px;color:var(--text)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:100px 0 22px}.section-head h2{font-family:"Instrument Serif",Georgia,serif;font-size:39px;font-weight:400;letter-spacing:-.03em;margin:0}.section-caption{font-size:12px;color:var(--muted)}
+    .build-list{border-top:1px solid var(--line)}.build{display:grid;grid-template-columns:1fr auto;gap:26px;padding:27px 0;border-bottom:1px solid var(--line);align-items:center}.build-main{min-width:0}.build-top{display:flex;align-items:center;gap:11px;flex-wrap:wrap}.build h3{font-size:18px;font-weight:570;letter-spacing:-.025em;margin:0}.tag{border:1px solid rgba(198,214,165,.3);color:var(--accent);padding:4px 8px;border-radius:4px;font-size:10px;letter-spacing:.06em;text-transform:uppercase}.build-desc{color:var(--muted);font-size:13px;line-height:1.65;margin:10px 0 0;max-width:700px;white-space:pre-line}.build-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:13px;color:var(--soft);font-size:11px}.build-actions{display:flex;flex-direction:column;align-items:flex-end;gap:9px}.download{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--accent-ink);padding:12px 17px;border-radius:5px;font-size:12px;font-weight:700;transition:transform .18s,background .18s}.download:hover{background:#d5e2bb;transform:translateY(-1px)}.download:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.asset-size{color:var(--soft);font-size:10px}
+    .state{padding:26px 0;color:var(--muted);font-size:13px}.state.error{color:var(--warn)}.guide{display:grid;grid-template-columns:1fr 1fr;gap:54px;margin-top:95px;padding-top:27px;border-top:1px solid var(--line)}.guide h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:34px;margin:0 0 14px}.guide p,.guide li{color:var(--muted);font-size:13px;line-height:1.8}.guide ol{padding-left:18px}.guide li{padding-left:4px;margin:7px 0}.report{display:inline-flex;margin-top:8px;border-bottom:1px solid rgba(198,214,165,.5);padding-bottom:4px;color:var(--accent);font-size:12px}
+    footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--soft);font-size:11px;display:flex;justify-content:space-between;gap:20px}
+    .skeleton{height:86px;border-bottom:1px solid var(--line);opacity:.45}
+    @media(max-width:680px){.shell{padding:0 21px}header{height:66px}.top-note{font-size:9px}main{padding:68px 0 75px}h1{font-size:61px}.hero-meta{gap:20px;flex-wrap:wrap}.section-head{margin-top:76px;align-items:start;flex-direction:column}.build{grid-template-columns:1fr;gap:17px}.build-actions{align-items:flex-start}.guide{grid-template-columns:1fr;gap:30px;margin-top:70px}footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <a class="brand" href="/"><span class="mark">N</span><span>NEXURA <span style="color:var(--soft);font-weight:400">/ TEST LAB</span></span></a>
+    <div class="top-note">Программа тестирования · Android</div>
+  </header>
+  <main class="shell">
+    <div class="eyebrow"><span class="dot"></span> Ранний доступ</div>
+    <h1>Проверяем<br>будущее вместе.</h1>
+    <p class="intro">Здесь собраны предварительные версии Nexura Messenger. Устанавливайте сборки, проверяйте новые функции и сообщайте о проблемах — ваши отчёты помогают сделать приложение надёжнее.</p>
+    <div class="hero-meta">
+      <div><span class="meta-label">Платформа</span><span class="meta-value">Android · APK</span></div>
+      <div><span class="meta-label">Канал</span><span class="meta-value">Закрытое тестирование</span></div>
+      <div><span class="meta-label">Обновление списка</span><span class="meta-value" id="updated">Загрузка…</span></div>
+    </div>
+
+    <section aria-labelledby="builds-title">
+      <div class="section-head"><h2 id="builds-title">Доступные сборки</h2><span class="section-caption" id="count">Загружаем список релизов</span></div>
+      <div class="build-list" id="build-list" aria-live="polite"><div class="skeleton"></div><div class="skeleton"></div></div>
+    </section>
+
+    <section class="guide">
+      <div>
+        <h2>Как установить</h2>
+        <ol>
+          <li>Скачайте APK нужной версии на Android-устройство.</li>
+          <li>Откройте файл и разрешите установку из этого источника, если система попросит.</li>
+          <li>Если обновление не устанавливается поверх текущей версии, проверьте подпись приложения. Не удаляйте рабочую версию, пока не убедитесь, что сможете войти снова.</li>
+          <li>После установки проверьте функции, перечисленные в описании релиза.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>Нашли проблему?</h2>
+        <p>В отчёте укажите модель телефона, версию Android, номер сборки и последовательность действий, после которых возникла ошибка. Не прикладывайте пароли, коды входа или приватные переписки.</p>
+        <a class="report" href="https://github.com/NikolasConnor/nexura-messenger/issues/new?labels=bug%2Ctester-report&template=bug_report.md" target="_blank" rel="noopener">Сообщить об ошибке ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="shell"><span>© Nexura Messenger · Test Lab</span><a href="https://github.com/NikolasConnor/nexura-messenger" target="_blank" rel="noopener">Исходный код на GitHub ↗</a></footer>
+  <script>
+    const API = "https://api.github.com/repos/NikolasConnor/nexura-messenger/releases?per_page=30";
+    const list = document.getElementById("build-list");
+    const count = document.getElementById("count");
+    const updated = document.getElementById("updated");
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const size = (n) => n >= 1048576 ? (n/1048576).toFixed(1)+" МБ" : Math.max(1,Math.round(n/1024))+" КБ";
+    const date = (s) => new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long",year:"numeric"}).format(new Date(s));
+    async function loadBuilds(){
+      try{
+        const response = await fetch(API,{headers:{"Accept":"application/vnd.github+json"}});
+        if(!response.ok) throw new Error("GitHub вернул статус "+response.status);
+        const releases = await response.json();
+        const builds = releases.filter(r => r.prerelease || /test|beta|alpha|rc/i.test(r.tag_name))
+          .map(r => ({...r, apks:(r.assets||[]).filter(a => a.name.toLowerCase().endsWith(".apk"))}))
+          .filter(r => r.apks.length);
+        updated.textContent = new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
+        count.textContent = builds.length ? builds.length+" версий" : "Пока нет опубликованных APK";
+        if(!builds.length){
+          list.innerHTML = '<div class="state">Тестовые APK пока не опубликованы. Как только появится предварительный релиз с APK-файлом, он автоматически отобразится здесь.</div>';
+          return;
+        }
+        list.innerHTML = builds.map((r,i) => {
+          const notes = (r.body||"Описание изменений не добавлено.").slice(0,1200);
+          const apkLinks = r.apks.map(a => '<a class="download" href="'+esc(a.browser_download_url)+'" target="_blank" rel="noopener" download>Скачать APK <span aria-hidden="true">↓</span></a><span class="asset-size">'+esc(size(a.size))+'</span>').join("");
+          return '<article class="build"><div class="build-main"><div class="build-top"><h3>'+esc(r.name||r.tag_name)+'</h3><span class="tag">'+(i===0?"Последняя тестовая":"Тестовая")+'</span></div><p class="build-desc">'+esc(notes)+'</p><div class="build-meta"><span>'+esc(r.tag_name)+'</span><span>'+esc(date(r.published_at||r.created_at))+'</span><span>'+r.apks.length+' APK-файл(а)</span></div></div><div class="build-actions">'+apkLinks+'</div></article>';
+        }).join("");
+      }catch(error){
+        count.textContent = "Не удалось загрузить список";
+        list.innerHTML = '<div class="state error">Не получилось получить список сборок. Попробуйте обновить страницу позже. <span style="display:block;margin-top:8px;font-size:11px">'+esc(error.message)+'</span></div>';
+      }
+    }
+    loadBuilds();
+  </script>
+</body>
+</html>
