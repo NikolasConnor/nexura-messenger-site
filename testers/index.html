@@ -23,6 +23,10 @@
     .state{padding:26px 0;color:var(--muted);font-size:13px}.state.error{color:var(--warn)}.guide{display:grid;grid-template-columns:1fr 1fr;gap:54px;margin-top:95px;padding-top:27px;border-top:1px solid var(--line)}.guide h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:34px;margin:0 0 14px}.guide p,.guide li{color:var(--muted);font-size:13px;line-height:1.8}.guide ol{padding-left:18px}.guide li{padding-left:4px;margin:7px 0}.report{display:inline-flex;margin-top:8px;border-bottom:1px solid rgba(198,214,165,.5);padding-bottom:4px;color:var(--accent);font-size:12px}
     footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--soft);font-size:11px;display:flex;justify-content:space-between;gap:20px}
     .skeleton{height:86px;border-bottom:1px solid var(--line);opacity:.45}
+    .artifact-note{color:var(--muted);font-size:12px;line-height:1.65;max-width:620px;margin:-7px 0 22px}
+    .artifact-link{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--accent);border:1px solid rgba(198,214,165,.38);padding:11px 15px;border-radius:5px;font-size:12px;font-weight:650;transition:background .18s,border-color .18s}
+    .artifact-link:hover{background:rgba(198,214,165,.08);border-color:var(--accent)}
+    .build-channel{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
     @media(max-width:680px){.shell{padding:0 21px}header{height:66px}.top-note{font-size:9px}main{padding:68px 0 75px}h1{font-size:61px}.hero-meta{gap:20px;flex-wrap:wrap}.section-head{margin-top:76px;align-items:start;flex-direction:column}.build{grid-template-columns:1fr;gap:17px}.build-actions{align-items:flex-start}.guide{grid-template-columns:1fr;gap:30px;margin-top:70px}footer{flex-direction:column}}
   </style>
 </head>
@@ -46,6 +50,12 @@
       <div class="build-list" id="build-list" aria-live="polite"><div class="skeleton"></div><div class="skeleton"></div></div>
     </section>
 
+    <section aria-labelledby="artifacts-title">
+      <div class="section-head"><h2 id="artifacts-title">Сборки из GitHub Actions</h2><span class="section-caption" id="artifact-count">Загружаем артефакты</span></div>
+      <p class="artifact-note">Здесь отображаются APK-сборки, которые сохранились как артефакты CI, но ещё не опубликованы отдельными релизами. Для скачивания откройте соответствующий запуск GitHub Actions; GitHub может попросить войти в аккаунт.</p>
+      <div class="build-list" id="artifact-list" aria-live="polite"><div class="skeleton"></div></div>
+    </section>
+
     <section class="guide">
       <div>
         <h2>Как установить</h2>
@@ -65,35 +75,69 @@
   </main>
   <footer class="shell"><span>© Nexura Messenger · Test Lab</span><a href="https://github.com/NikolasConnor/nexura-messenger" target="_blank" rel="noopener">Исходный код на GitHub ↗</a></footer>
   <script>
-    const API = "https://api.github.com/repos/NikolasConnor/nexura-messenger/releases?per_page=30";
+    const BASE = "https://api.github.com/repos/NikolasConnor/nexura-messenger";
     const list = document.getElementById("build-list");
     const count = document.getElementById("count");
     const updated = document.getElementById("updated");
+    const artifactList = document.getElementById("artifact-list");
+    const artifactCount = document.getElementById("artifact-count");
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const size = (n) => n >= 1048576 ? (n/1048576).toFixed(1)+" МБ" : Math.max(1,Math.round(n/1024))+" КБ";
-    const date = (s) => new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long",year:"numeric"}).format(new Date(s));
+    const date = (s) => s ? new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date(s)) : "Дата неизвестна";
+    async function fetchAll(path){
+      const output = [];
+      for(let page=1; page<=10; page++){
+        const response = await fetch(BASE+path+(path.includes("?")?"&":"?")+"per_page=100&page="+page,{headers:{"Accept":"application/vnd.github+json"}});
+        if(!response.ok) throw new Error("GitHub API: "+response.status);
+        const batch = await response.json();
+        if(!Array.isArray(batch)) throw new Error("GitHub API вернул неожиданный формат");
+        output.push(...batch);
+        if(batch.length < 100) break;
+      }
+      return output;
+    }
+    function renderRelease(r,i){
+      const notes = (r.body||"Описание изменений не добавлено.").slice(0,1600);
+      const apks = r.assets.filter(a => /\.apk$/i.test(a.name));
+      const assets = apks.map(a => '<a class="download" href="'+esc(a.browser_download_url)+'">Скачать '+esc(a.name)+' <span aria-hidden="true">↓</span></a><span class="asset-size">'+esc(size(a.size))+'</span>').join("");
+      const channel = r.prerelease ? "Предварительный релиз" : "Стабильный релиз";
+      return '<article class="build"><div class="build-main"><div class="build-top"><h3>'+esc(r.name||r.tag_name)+'</h3><span class="tag">'+(i===0?"Последний APK":channel)+'</span></div><p class="build-desc">'+esc(notes)+'</p><div class="build-meta"><span>'+esc(r.tag_name)+'</span><span>'+esc(date(r.published_at||r.created_at))+'</span><span>'+apks.length+' APK</span><a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">Страница релиза ↗</a></div></div><div class="build-actions">'+assets+'</div></article>';
+    }
+    function renderArtifact(a){
+      const run = a.workflow_run || {};
+      const runId = run.id;
+      const runUrl = runId ? "https://github.com/NikolasConnor/nexura-messenger/actions/runs/"+encodeURIComponent(runId) : "https://github.com/NikolasConnor/nexura-messenger/actions";
+      const runLabel = run.run_number ? "Запуск #"+run.run_number : (runId ? "Запуск "+runId : "Открыть Actions");
+      return '<article class="build"><div class="build-main"><div class="build-top"><h3>'+esc(a.name||"APK build artifact")+'</h3><span class="tag">Артефакт CI</span></div><p class="build-desc">APK сохранён в GitHub Actions. Это не отдельный релиз и не подтверждение прохождения UI-тестов.</p><div class="build-meta"><span>'+esc(run.head_branch||"Ветка неизвестна")+'</span><span>'+esc(date(a.created_at))+'</span><span>'+esc(size(a.size_in_bytes||0))+' · ZIP</span><span>'+esc(run.head_sha ? run.head_sha.slice(0,7) : "")+'</span></div></div><div class="build-actions"><a class="artifact-link" href="'+esc(runUrl)+'" target="_blank" rel="noopener">'+esc(runLabel)+' ↗</a><span class="asset-size">Скачать артефакт на GitHub</span></div></article>';
+    }
     async function loadBuilds(){
       try{
-        const response = await fetch(API,{headers:{"Accept":"application/vnd.github+json"}});
-        if(!response.ok) throw new Error("GitHub вернул статус "+response.status);
-        const releases = await response.json();
-        const builds = releases.filter(r => r.prerelease || /test|beta|alpha|rc/i.test(r.tag_name))
-          .map(r => ({...r, apks:(r.assets||[]).filter(a => a.name.toLowerCase().endsWith(".apk"))}))
-          .filter(r => r.apks.length);
+        const [releases,artifacts] = await Promise.all([
+          fetchAll("/releases"),
+          fetchAll("/actions/artifacts")
+        ]);
+        const published = releases
+          .filter(r => !r.draft && (r.assets||[]).some(a => /\.apk$/i.test(a.name)))
+          .sort((a,b)=>new Date(b.published_at||b.created_at)-new Date(a.published_at||a.created_at));
+        const releasedRunIds = new Set(published.map(r => {
+          const match = String(r.tag_name||"").match(/-(\d{8,})$/);
+          return match ? match[1] : null;
+        }).filter(Boolean));
+        const savedArtifacts = artifacts
+          .filter(a => !a.expired && /apk/i.test(a.name||"") && a.workflow_run)
+          .filter(a => !releasedRunIds.has(String(a.workflow_run.id)))
+          .sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
         updated.textContent = new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
-        count.textContent = builds.length ? builds.length+" версий" : "Пока нет опубликованных APK";
-        if(!builds.length){
-          list.innerHTML = '<div class="state">Тестовые APK пока не опубликованы. Как только появится предварительный релиз с APK-файлом, он автоматически отобразится здесь.</div>';
-          return;
-        }
-        list.innerHTML = builds.map((r,i) => {
-          const notes = (r.body||"Описание изменений не добавлено.").slice(0,1200);
-          const apkLinks = r.apks.map(a => '<a class="download" href="'+esc(a.browser_download_url)+'" target="_blank" rel="noopener" download>Скачать APK <span aria-hidden="true">↓</span></a><span class="asset-size">'+esc(size(a.size))+'</span>').join("");
-          return '<article class="build"><div class="build-main"><div class="build-top"><h3>'+esc(r.name||r.tag_name)+'</h3><span class="tag">'+(i===0?"Последняя тестовая":"Тестовая")+'</span></div><p class="build-desc">'+esc(notes)+'</p><div class="build-meta"><span>'+esc(r.tag_name)+'</span><span>'+esc(date(r.published_at||r.created_at))+'</span><span>'+r.apks.length+' APK-файл(а)</span></div></div><div class="build-actions">'+apkLinks+'</div></article>';
-        }).join("");
+        count.textContent = published.length+" релизов с APK";
+        artifactCount.textContent = savedArtifacts.length+" артефактов";
+        list.innerHTML = published.length ? published.map(renderRelease).join("") : '<div class="state">Опубликованных релизов с APK пока нет.</div>';
+        artifactList.innerHTML = savedArtifacts.length ? savedArtifacts.map(renderArtifact).join("") : '<div class="state">Отдельных APK-артефактов сверх опубликованных релизов сейчас нет.</div>';
       }catch(error){
         count.textContent = "Не удалось загрузить список";
-        list.innerHTML = '<div class="state error">Не получилось получить список сборок. Попробуйте обновить страницу позже. <span style="display:block;margin-top:8px;font-size:11px">'+esc(error.message)+'</span></div>';
+        artifactCount.textContent = "Ошибка загрузки";
+        const message = '<div class="state error">Не получилось получить полный список из GitHub. Попробуйте обновить страницу позже. <span style="display:block;margin-top:8px;font-size:11px">'+esc(error.message)+'</span></div>';
+        list.innerHTML = message;
+        artifactList.innerHTML = message;
       }
     }
     loadBuilds();
